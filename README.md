@@ -1,28 +1,35 @@
 # Algorithm Visualizer
 
-Watch sorting algorithms work, one step at a time.
+[Open the visualizer](https://dongyuanzhai.github.io/algo-visualizer/) · [Sorting algorithms](algorithms.js) · [Playback code](main.js)
 
-**Live demo:** https://dongyuanzhai.github.io/algo-visualizer
+How can two sorts make the same number of comparisons but write to the array a different number of times? This browser tool lets you replay the operations on the same 30 values.
 
-## Features
+## Try it
 
-- Bubble, selection and insertion sort
-- Play, pause, step forward and step back
-- Speed slider
-- Live count of comparisons and array writes
-- Keyboard shortcuts: Space to play or pause, Left and Right arrows to step
-- Light and dark mode, works on phones
+1. Choose **Bubble Sort** and press **Play**. Pause to step through a swap.
+2. Switch to **Selection Sort**. The player resets to the same starting array, so the counts are comparable.
+3. Try **Insertion Sort** or choose **New Array** for another input. Adjust the speed at any time.
 
-## How it works
+Use **Space** to play or pause and **← / →** to move one step. The slider and dropdown keep their normal keyboard controls. The layout adapts to phones and follows your system's color scheme.
 
-Each algorithm in `algorithms.js` sorts a copy of the array and records every step (compare, swap, write, sorted) into a list. It never touches the screen. `main.js` plays that list back, which makes pausing and stepping backwards easy.
+## What the counters mean
 
-## Run locally
+For a reverse-sorted input of 30 distinct values, these implementations produce the following counts.
 
-Open `index.html` in a browser. No build step, no dependencies.
+| Algorithm | Comparisons | Array writes |
+| --- | ---: | ---: |
+| Bubble sort | 435 | 870 |
+| Selection sort | 435 | 30 |
+| Insertion sort | 435 | 870 |
 
-## Adding an algorithm
+A swap writes two cells. Selection sort moves the smallest remaining value directly into place. On this input it needs only 15 swaps. Bubble sort and this version of insertion sort move values past their neighbors, one swap at a time.
 
-1. Write a function in `algorithms.js` that returns a list of steps
-2. Add it to the `ALGORITHMS` object at the bottom of that file
-3. Add an `<option>` to the dropdown in `index.html`
+## How replay works
+
+[algorithms.js](algorithms.js) sorts a copy of the input and records a sequence of `compare`, `swap`, `write` and `sorted` events. [main.js](main.js) applies new events to a cached state as the player moves forward. To step back, it replays events from the original array up to the requested step. This keeps the implementation simple at the cost of extra work when rewinding.
+
+## Run locally or add a sort
+
+Open [index.html](index.html) in a browser. No build step or package installation is required.
+
+To add a sort, write a function in `algorithms.js` that returns events without changing the input. Register it in `ALGORITHMS` and add an option with the same key to the dropdown in `index.html`.
